@@ -171,7 +171,7 @@ The first independent annotator provided judgments for all 100 decision points.
 > [!NOTE]
 > In this preliminary evaluation, the annotator identified a need for historical evidence in 33% of sampled decisions. The proportion ranged from 11.8% among early decisions to 45.5% among late decisions.
 
-All 33 history-dependent judgments included a proposed next action and at least one candidate set of supporting historical evidence.
+All 100 judgments included a proposed next action and a written rationale. For each of the 33 history-dependent judgments, the annotator also identified at least one candidate set of supporting historical evidence.
 
 These observations motivate further investigation into how context requirements vary across different stages of multi-step agent execution.
 
@@ -198,7 +198,6 @@ The project investigates several fundamental questions in agent context manageme
 - Under what conditions can different memory representations produce different optimal selections?
 - Can increasing a memory budget change which dependencies are preserved?
 - Can sparse budget evaluations overlook important selection behavior?
-- How efficiently can exact context selection be performed when tool interactions share dependencies?
 - Does improved evidence retention translate into improved downstream agent performance?
 - How closely do automatically extracted dependencies reflect human judgments of historical evidence requirements?
 
@@ -254,8 +253,7 @@ The experimental framework incorporates multiple verification mechanisms to impr
 - Independent optimization checks
 - Exhaustive enumeration on small instances
 - Tokenizer consistency verification
-- Automated environment state validation
-- Configuration and execution log verification
+- Execution log verification
 - Blinded human assessment protocols
 - Independent annotation and evidence adjudication procedures
 
