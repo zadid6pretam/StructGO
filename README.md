@@ -126,7 +126,7 @@ These experiments investigate:
 
 ## Human Evaluation
 
-![Human Evaluation](https://img.shields.io/badge/Human_Evaluation-In_Progress-orange)
+![Human Evaluation](https://img.shields.io/badge/Human_Evaluation-Preliminary-orange)
 ![Cases](https://img.shields.io/badge/Decision_Points-100-blue)
 ![Tasks](https://img.shields.io/badge/Tasks-82-00897B)
 ![Families](https://img.shields.io/badge/Scenario_Families-51-7C3AED)
@@ -159,36 +159,41 @@ Each decision point is classified into one of three categories.
 
 ### Preliminary Human Evaluation Results
 
-The first independent annotator provided judgments for all 100 decision points.
+Two annotators independently reviewed the same 100 AppWorld decisions with the candidate memories hidden. They agreed on **66 of 100 decisions**, including 55 that both classified as history independent and 11 that both classified as history dependent.
 
-| Decision stage | Cases | History independent | History dependent | Unresolved | History dependence |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Early (Steps 1-5) | 34 | 29 | 4 | 1 | 11.8% |
-| Middle (Steps 6-15) | 33 | 19 | 14 | 0 | 42.4% |
-| Late (Steps 16+) | 33 | 18 | 15 | 0 | 45.5% |
-| **Overall** | **100** | **66** | **33** | **1** | **33.0%** |
+| Decision stage | Cases | Dependent (A) | Dependent (B) | Same label |
+| --- | ---: | ---: | ---: | ---: |
+| Early (Steps 1-5) | 34 | 4 (11.8%) | 3 (8.8%) | 25 (73.5%) |
+| Middle (Steps 6-15) | 33 | 14 (42.4%) | 10 (30.3%) | 21 (63.6%) |
+| Late (Steps 16+) | 33 | 15 (45.5%) | 7 (21.2%) | 20 (60.6%) |
+| **Overall** | **100** | **33 (33.0%)** | **20 (20.0%)** | **66 (66.0%)** |
+
+### Inter-Annotator Agreement
+
+Rows show Annotator A's judgments. Columns show Annotator B's judgments.
+
+| A / B | History independent | History dependent | Unresolved | Total |
+| --- | ---: | ---: | ---: | ---: |
+| History independent | **55** | 9 | 2 | 66 |
+| History dependent | 22 | **11** | 0 | 33 |
+| Unresolved | 1 | 0 | **0** | 1 |
+| **Total** | **78** | **20** | **2** | **100** |
 
 > [!NOTE]
-> In this preliminary evaluation, the annotator identified a need for historical evidence in 33% of sampled decisions. The proportion ranged from 11.8% among early decisions to 45.5% among late decisions.
+> At least one annotator judged earlier evidence necessary in 42 decisions. Both did so in 11 cases, A alone in 22 and B alone in 9.
 
-All 100 judgments included a proposed next action and a written rationale. For each of the 33 history-dependent judgments, the annotator also identified at least one candidate set of supporting historical evidence.
+We counted unresolved judgments as a third category and retained all 100 pairs. Agreement expected from the two annotators' label frequencies was 58.1%. **Unweighted Cohen's κ was 0.189**, indicating limited agreement beyond chance.
 
-These observations motivate further investigation into how context requirements vary across different stages of multi-step agent execution.
+The 95% bootstrap intervals were 58.8% to 73.1% for exact agreement and 0.013 to 0.356 for κ. We resampled the 51 task families with replacement, keeping paired judgments together (10,000 draws, percentile intervals, seed 2027).
 
-### Ongoing Human Assessment
+### Annotation Quality and Adjudication
 
-The human evaluation protocol includes additional assessments of:
-
-- Independent annotation consistency
-- Inter-annotator agreement
-- Cohen's kappa
-- Evidence set completeness
-- Historical evidence recall
-- Adjudication of ambiguous and conflicting judgments
-- Comparison between human-identified evidence and automatically extracted dependencies
+Both annotators proposed next actions for all 100 decisions. Annotator A provided 100 written reasons and filled the earlier-evidence field for all 33 history-dependent decisions. Annotator B provided 98 written reasons and filled that field for 19 of 20 history-dependent decisions. One annotator reported using ChatGPT to format some entries.
 
 > [!IMPORTANT]
-> The current findings represent preliminary judgments from one independent annotator. The sampled decision stages contain different observations, including repeated tasks. These results do not establish a causal relationship between interaction length and history dependence or demonstrate downstream task performance. A second independent assessment is pending.
+> These results describe the submitted labels before clarification and adjudication. Different stages contain different decisions, including repeated tasks. One annotator reported a possible practice effect when scanning method lists. The counts do not establish a within-task trend or measure agent success.
+
+Further analysis will assess evidence completeness and recall after adjudication and compare human-identified evidence with automatically extracted dependencies.
 
 ## Theoretical and Empirical Analysis
 
@@ -198,6 +203,7 @@ The project investigates several fundamental questions in agent context manageme
 - Under what conditions can different memory representations produce different optimal selections?
 - Can increasing a memory budget change which dependencies are preserved?
 - Can sparse budget evaluations overlook important selection behavior?
+- How efficiently can exact context selection be performed when tool interactions share dependencies?
 - Does improved evidence retention translate into improved downstream agent performance?
 - How closely do automatically extracted dependencies reflect human judgments of historical evidence requirements?
 
@@ -236,9 +242,9 @@ The deployment is currently maintained separately from this repository.
 | AssetOpsBench retention experiments | ✅ Completed |
 | Interactive playground | ✅ Deployed |
 | Human evaluation protocol | ✅ Developed |
-| First independent human assessment | ✅ Initial results received |
-| Second independent human assessment | 🟡 In progress |
-| Inter-annotator agreement analysis | 🟡 Pending |
+| First independent human assessment | ✅ 100 judgments received |
+| Second independent human assessment | ✅ 100 judgments received |
+| Inter-annotator agreement analysis | 🟡 Preliminary results available |
 | Adjudicated evidence evaluation | 🟡 Pending |
 | Public research implementation | 🔵 Planned |
 | Public reproducibility package | 🔵 Planned |
@@ -253,7 +259,8 @@ The experimental framework incorporates multiple verification mechanisms to impr
 - Independent optimization checks
 - Exhaustive enumeration on small instances
 - Tokenizer consistency verification
-- Execution log verification
+- Automated environment state validation
+- Configuration and execution log verification
 - Blinded human assessment protocols
 - Independent annotation and evidence adjudication procedures
 
