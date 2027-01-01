@@ -191,9 +191,11 @@ The 95% bootstrap intervals were 58.8% to 73.1% for exact agreement and 0.013 to
 All **200 judgments** included a proposed next action and a written rationale. Both annotators filled the earlier-evidence field for every history-dependent judgment (33 of 33 for A and 20 of 20 for B). These 53 judgments cover 42 distinct decisions. One annotator reported using ChatGPT to format some entries.
 
 > [!IMPORTANT]
-> The 34 disagreements and the sufficiency of the cited evidence still require adjudication. The stages contain different decisions, including repeated tasks. One annotator reported a possible practice effect when scanning method lists. These counts cannot establish a trend within tasks or measure agent success.
+> The stages contain different decisions, including repeated tasks. One annotator reported a possible practice effect when scanning method lists. These counts cannot establish a trend within tasks or measure agent success.
 
-Further analysis will assess evidence completeness and recall after adjudication and compare human-identified evidence with automatically extracted dependencies.
+An AI-assisted review covered **45 decisions** - the 34 disagreements and the 11 decisions both annotators marked as history dependent. ChatGPT had access to both submissions, proposed resolutions for the disagreements and checked all 53 evidence entries against the case histories. Agreement statistics use the original human labels.
+
+The authors still need to resolve the disagreements and confirm which facts suffice for each history-dependent decision. We can then measure how much of that evidence each memory policy retained.
 
 ## Theoretical and Empirical Analysis
 
@@ -245,7 +247,9 @@ The deployment is currently maintained separately from this repository.
 | First independent human assessment | ✅ 100 judgments with actions and rationales |
 | Second independent human assessment | ✅ 100 judgments with actions and rationales |
 | Inter-annotator agreement analysis | ✅ 66% agreement, κ = 0.189 before adjudication |
-| Adjudication and evidence evaluation | 🟡 Pending |
+| AI-assisted review | ✅ 34 disagreements reviewed and 53 evidence entries checked |
+| Author adjudication | 🟡 Proposed resolutions and evidence sets await confirmation |
+| Evidence completeness and recall | 🟡 To be scored against the confirmed evidence sets |
 | Public research implementation | 🔵 Planned |
 | Public reproducibility package | 🔵 Planned |
 
