@@ -126,7 +126,7 @@ These experiments investigate:
 
 ## Human Evaluation
 
-![Human Evaluation](https://img.shields.io/badge/Human_Evaluation-Preliminary-orange)
+![Human Evaluation](https://img.shields.io/badge/Human_Evaluation-2_Readers_Complete-00897B)
 ![Cases](https://img.shields.io/badge/Decision_Points-100-blue)
 ![Tasks](https://img.shields.io/badge/Tasks-82-00897B)
 ![Families](https://img.shields.io/badge/Scenario_Families-51-7C3AED)
@@ -157,7 +157,7 @@ Each decision point is classified into one of three categories.
 | History Dependent | A useful next action requires earlier evidence, and the annotator can identify at least one sufficient evidence set. |
 | Unresolved | The available information leaves history dependence or evidence sufficiency ambiguous. |
 
-### Preliminary Human Evaluation Results
+### Human Evaluation Results Before Adjudication
 
 Two annotators independently reviewed the same 100 AppWorld decisions with the candidate memories hidden. They agreed on **66 of 100 decisions**, including 55 that both classified as history independent and 11 that both classified as history dependent.
 
@@ -188,10 +188,10 @@ The 95% bootstrap intervals were 58.8% to 73.1% for exact agreement and 0.013 to
 
 ### Annotation Quality and Adjudication
 
-Both annotators proposed next actions for all 100 decisions. Annotator A provided 100 written reasons and filled the earlier-evidence field for all 33 history-dependent decisions. Annotator B provided 98 written reasons and filled that field for 19 of 20 history-dependent decisions. One annotator reported using ChatGPT to format some entries.
+All **200 judgments** included a proposed next action and a written rationale. Both annotators filled the earlier-evidence field for every history-dependent judgment (33 of 33 for A and 20 of 20 for B). These 53 judgments cover 42 distinct decisions. One annotator reported using ChatGPT to format some entries.
 
 > [!IMPORTANT]
-> These results describe the submitted labels before clarification and adjudication. Different stages contain different decisions, including repeated tasks. One annotator reported a possible practice effect when scanning method lists. The counts do not establish a within-task trend or measure agent success.
+> The 34 disagreements and the sufficiency of the cited evidence still require adjudication. The stages contain different decisions, including repeated tasks. One annotator reported a possible practice effect when scanning method lists. These counts cannot establish a trend within tasks or measure agent success.
 
 Further analysis will assess evidence completeness and recall after adjudication and compare human-identified evidence with automatically extracted dependencies.
 
@@ -242,10 +242,10 @@ The deployment is currently maintained separately from this repository.
 | AssetOpsBench retention experiments | ✅ Completed |
 | Interactive playground | ✅ Deployed |
 | Human evaluation protocol | ✅ Developed |
-| First independent human assessment | ✅ 100 judgments received |
-| Second independent human assessment | ✅ 100 judgments received |
-| Inter-annotator agreement analysis | 🟡 Preliminary results available |
-| Adjudicated evidence evaluation | 🟡 Pending |
+| First independent human assessment | ✅ 100 judgments with actions and rationales |
+| Second independent human assessment | ✅ 100 judgments with actions and rationales |
+| Inter-annotator agreement analysis | ✅ 66% agreement, κ = 0.189 before adjudication |
+| Adjudication and evidence evaluation | 🟡 Pending |
 | Public research implementation | 🔵 Planned |
 | Public reproducibility package | 🔵 Planned |
 
